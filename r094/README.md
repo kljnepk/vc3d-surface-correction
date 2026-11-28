@@ -1,6 +1,6 @@
 # R094 · row-uniform CT-guided correction
 
-**Supplement to R103, submitted to the November 2026 Progress Prizes on 21 November.** R094 was already in the original repository and is one of the candidates considered by R103. This page documents the method, the previously published follow-up benchmark, and how to reproduce the scores for all 48 starts. Five selected cases also have a documented fresh run from CT. The five-case replay checks the original benchmark.
+R094 is the row-uniform candidate in the R103 entry submitted on 21 November 2026. This 26 November supplement documents the original projection-mode comparison, five rotatable examples and the first native replay. The 28 November update extends the same 48 starts to three more VC3D settings, with a separate replay of the final R103 correction. [Four-setting comparison](../native-comparison/README.md)
 
 ## Results
 
@@ -62,7 +62,7 @@ The script obtains 16 CT volumes and their 16 fibre annotations from the officia
 
 For each start, the script crops the CT, regenerates VC3D, R094 and R103, and checks their coordinates against the original digests. Once all 144 meshes pass, it reads the withheld continuation from the official fibre annotation and calculates the longest supported run. On success, the new output directory contains the 48 sets of regenerated meshes and `paired-scores.csv`. The script checks all 144 scores against the published table.
 
-**Verification to date.** We reran scoring for all 48 starts using the two original result archives. The resulting CSV matched the published table byte for byte across all 144 scores. The documented fresh native run from CT covers the five examples below. Researchers who already hold the original archives can repeat the scoring check without VC3D or any downloads:
+**Verification on 26 November.** We reran scoring for all 48 starts using the two original result archives. The resulting CSV matched the published table byte for byte across all 144 scores. The documented fresh native run from CT covers the five examples below. Researchers who already hold the original archives can repeat the scoring check without VC3D or any downloads:
 
 ```sh
 python3 r094/replay-panel.py --archives /path/to/R115-result.zip /path/to/R116-result.zip \

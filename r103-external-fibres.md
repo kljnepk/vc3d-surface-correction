@@ -2,7 +2,9 @@
 
 The R103 submission measured surface area on the target sheet of PHerc. Paris. 4. These follow-up experiments test a different property on two further scrolls. A human trace supplies the first eight voxels of direction. The programme then predicts a strip from the local CT. The held-back continuation of the trace measures how far the strip follows that fibre.
 
-| Scroll | VC3D | Uniform correction R094 | Submitted R103 | R103 change vs VC3D | Starts longer / tied / shorter | Regions better / tied / worse |
+The table below reports the original projection setting. The subsequent comparison uses the same start IDs and metric for all four settings. [Updated results, inputs and replay instructions](native-comparison/README.md)
+
+| Scroll | VC3D | Uniform correction R094 | Submitted R103 | R103 change vs VC3D (stations) | Starts longer / tied / shorter | Regions better / tied / worse |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | PHerc. 172 | 14.42 | 20.25 | 20.67 | +6.250 | 18 / 4 / 2 | 7 / 0 / 1 |
 | PHerc. 332 | 14.54 | 21.04 | 19.92 | +5.375 | 16 / 2 / 6 | 6 / 0 / 2 |

@@ -1,5 +1,7 @@
 # Reproduce the surface comparison
 
+This guide covers the PHerc. Paris. 4 benchmark and applying the correction to a new strip. For the two-scroll fibre benchmark, the four native settings use a separate set of CT inputs and evaluation commands. [PHerc. 172 and 332 reproduction guide](../native-comparison/README.md#reproduce-the-results)
+
 Run the commands from the root of this repository. The benchmark used Python 3.10.11, NumPy 1.26.4 and the Linux VC3D executable `vc_extend_edge`. The correction itself uses NumPy on CPU. A matching VC3D executable, or an executable wrapper that forwards its arguments to that build, is needed to regenerate the parent surfaces. The bundled TIFF reader can use system libtiff. For other compressed TIFF encodings install `tifffile` with `imagecodecs`.
 
 [VC3D benchmark release](https://github.com/ScrollPrize/villa/releases/tag/vc3d-archive-latest-444656323) · [VC3D source at the benchmark commit](https://github.com/ScrollPrize/villa/tree/97fb9336c8898be27e78eff8cd23ce5e7185ec0a)
@@ -48,6 +50,22 @@ python3 -m r103.panel --data-dir input \
 The first command compares all 84 method-by-start results with [the trial table](../results/paired_scores.csv). The second writes `example_loss/VIEW.html` and its 3D overlay for the largest observed decline in target area. In each region, surfaces are computed and checked against their recorded hashes before the mask is opened for scoring.
 
 Each start uses a 128³ crop. CT intensities are normalized using the 2nd and 98th percentiles of every third voxel along each axis, then clipped and rounded to uint8. A 3 × 9 starting edge is oriented from CT at the registered point. Each forward strip may grow by three blocks of ten rows. For area scoring, each quadrilateral is split into two triangles with three sampling positions per triangle. Each position receives a fixed share of the corresponding starting-edge triangle area. The nearest voxel is classified within a two-voxel radius as target only, other sheet only, both, or neither. These four classes are counted separately. Means give each of the 28 starts equal weight.
+
+## Inspect the published Paris. 4 examples
+
+Across all 28 starts, target area increased in 20, decreased in seven and tied in one. Six of the seven regional means increased. The largest paired loss was 56.00 voxel² (region `10192_04048_03280`, start 2). The area calculation and the fibre-proximity trials use different reference annotations. [All paired scores](../results/paired_scores.csv) · [All 28 changes](../results/paired_changes.png)
+
+The ready-made HTML viewer contains the gain and loss, five transverse sections for the gain case and switches for the mesh overlays. On GitHub choose **Download raw file** and open the HTML locally. The slow rotation shows the gain example at a common voxel scale. [Interactive 3D and CT viewer](../r103-3d.html) · [3D rotation](../r103-rotation.gif) · [Two CT examples](../r103-before-after.png)
+
+### Inspect a candidate fibre in three CT sections
+
+Two texture traces were selected by uninterrupted contrast across the 28 corrected surface renders. Their 3D lengths were 45.5 and 39.0 voxels. One occurred in a strip that gained target area and one in a strip that lost area. The sheet annotations establish the sheet identity used for area scoring. The texture traces are candidate fibres.
+
+Place the official volume and mask NRRDs for `01744_02512_04048` and `10192_04048_03280` under `input/` using the layout above. Run the following from the repository root, then open the HTML locally. At each of three marked positions, a 20 × 20 voxel section intersects the trace. The sheet-annotation outlines can be toggled.
+
+```sh
+python3 r103-trace-sections.py --data-dir input --out my-trace-sections.html
+```
 
 ## Apply R103 to an existing surface
 
